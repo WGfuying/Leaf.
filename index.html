@@ -67,9 +67,12 @@
     --lp-blur-sm:6px;
     --lp-blur-xs:4px;   /* 最小体量（toast / 气泡内提示）：再糊就看不清字了 */
     --lp-page-blur:6px;
-    --lp-scale:.955;
-    --lp-shift:26px;
-    --lp-rot:1.2deg;
+    /* 【去方向花活】只保留景深模糊：位移/旋转/缩放归零，
+       lpIn*/lpOut* 四向关键帧自动退化为「原地模糊对焦淡入淡出」，
+       不再有 perspective 冲入/rotateY 翻转的方向感。blur 与时长曲线全部保留。 */
+    --lp-scale:1;
+    --lp-shift:0px;
+    --lp-rot:0deg;
     --lp-persp:1200px;
     --lp-dim:.30;
     --header-h:48px;
