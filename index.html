@@ -67,11 +67,12 @@
     --lp-blur-sm:6px;
     --lp-blur-xs:4px;   /* 最小体量（toast / 气泡内提示）：再糊就看不清字了 */
     --lp-page-blur:6px;
-    /* 【侧栏式手感】弹窗/面板 = 侧栏抽屉那种「轻微位移 + 缩放 + 模糊对焦」，
-       但去掉 3D 旋转(perspective/rotateY/X)花活。
-       scale/shift 保留侧栏级的小幅度，rot 归零即无 3D 翻转；blur 与时长曲线全保留。 */
+    /* 【原地对焦式】弹出层去掉位移推动(看着硬)，只留轻微缩放 + 模糊对焦：
+       shift/rot 归零 → 四向关键帧的 translate3d/rotateX/Y 全部失效；
+       scale .975 保留(原地轻微放大)，blur 与时长曲线全保留。
+       侧栏抽屉的 translateX 滑入不走这些变量，是独立手感、不受影响。 */
     --lp-scale:.975;
-    --lp-shift:12px;
+    --lp-shift:0px;
     --lp-rot:0deg;
     --lp-persp:1200px;
     --lp-dim:.30;
@@ -286,7 +287,7 @@
     background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md);
     box-shadow:var(--elev-3); padding:8px;
     visibility:hidden; pointer-events:none; opacity:0;
-    transform:translateY(-6px) scale(.97); filter:blur(var(--lp-blur-sm));
+    transform:scale(.97); filter:blur(var(--lp-blur-sm));
     transform-origin:50% 0;
     transition:opacity var(--lp-out-sm) var(--lp-ease), transform var(--lp-out-sm) var(--lp-ease),
                filter var(--lp-out-sm) var(--lp-ease), visibility 0s linear var(--lp-out-sm);
@@ -711,7 +712,7 @@
      糊到 6px 就散架了。transform 里的 -50% 是水平居中，任何状态都不能丢。 */
   .toast{ position:fixed; bottom:90px; left:50%; background:var(--ink); color:var(--paper); padding:10px 20px; border-radius:var(--r-md); font-size:13.5px; z-index:240; pointer-events:none;
           opacity:0; visibility:hidden; filter:blur(var(--lp-blur-xs));
-          transform:translate(-50%, 8px) scale(.985);
+          transform:translate(-50%, 0) scale(.985);
           transition:opacity var(--lp-out-sm) var(--lp-ease), transform var(--lp-out-sm) var(--lp-ease),
                      filter var(--lp-out-sm) var(--lp-ease), visibility 0s linear var(--lp-out-sm) }
   .toast.show{ opacity:1; visibility:visible; filter:blur(0); transform:translate(-50%, 0) scale(1);
