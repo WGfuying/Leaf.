@@ -67,11 +67,11 @@
     --lp-blur-sm:6px;
     --lp-blur-xs:4px;   /* 最小体量（toast / 气泡内提示）：再糊就看不清字了 */
     --lp-page-blur:6px;
-    /* 【去方向花活】只保留景深模糊：位移/旋转/缩放归零，
-       lpIn*/lpOut* 四向关键帧自动退化为「原地模糊对焦淡入淡出」，
-       不再有 perspective 冲入/rotateY 翻转的方向感。blur 与时长曲线全部保留。 */
-    --lp-scale:1;
-    --lp-shift:0px;
+    /* 【侧栏式手感】弹窗/面板 = 侧栏抽屉那种「轻微位移 + 缩放 + 模糊对焦」，
+       但去掉 3D 旋转(perspective/rotateY/X)花活。
+       scale/shift 保留侧栏级的小幅度，rot 归零即无 3D 翻转；blur 与时长曲线全保留。 */
+    --lp-scale:.975;
+    --lp-shift:12px;
     --lp-rot:0deg;
     --lp-persp:1200px;
     --lp-dim:.30;
